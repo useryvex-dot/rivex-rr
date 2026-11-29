@@ -225,6 +225,15 @@
     }
   });
 
+  /* ---------- Botão flutuante do WhatsApp ---------- */
+  // Vale para o botão flutuante (#wa-float) e qualquer link com data-whatsapp.
+  var wa = (window.RYVEX_CONFIG && window.RYVEX_CONFIG.WHATSAPP) || {};
+  var waNum = String(wa.number || "").replace(/\D/g, "");
+  $$("#wa-float, [data-whatsapp]").forEach(function (el) {
+    if (waNum) el.href = "https://wa.me/" + waNum + (wa.message ? "?text=" + encodeURIComponent(wa.message) : "");
+    else el.remove();
+  });
+
   /* ---------- Iluminação que segue o cursor nos cards ---------- */
   if (finePointer && !reduceMotion) {
     $$(".card").forEach(function (c) {
